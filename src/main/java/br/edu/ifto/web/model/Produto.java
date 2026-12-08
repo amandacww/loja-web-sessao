@@ -10,16 +10,18 @@ public class Produto implements Serializable {
     private String descricao;
     private double preco;
     private String icone;
+    private boolean ativo;
 
     public Produto() {
     }
 
-    public Produto(int id, String nome, String descricao, double preco, String icone) {
+    public Produto(int id, String nome, String descricao, double preco, String icone, boolean ativo) {
         this.id = id;
         this.nome = nome;
         this.descricao = descricao;
         this.preco = preco;
         this.icone = icone;
+        this.ativo = ativo;
     }
 
     public int getId() {
@@ -60,5 +62,13 @@ public class Produto implements Serializable {
 
     public void setIcone(String icone) {
         this.icone = icone;
+    }
+
+    public boolean isAtivo() {
+        return ativo;
+    }
+
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
     }
 }
