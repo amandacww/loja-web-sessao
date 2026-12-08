@@ -1,0 +1,24 @@
+{
+  "name": "Java 21 Web + PostgreSQL (Loja Web)",
+  "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "none",
+      "installMaven": "true"
+    }
+  },
+  "forwardPorts": [8080, 5432],
+  "portsAttributes": {
+    "8080": {
+      "label": "Aplicacao Loja Web (Tomcat)",
+      "onAutoForward": "notify",
+      "visibility": "public"
+    },
+    "5432": {
+      "label": "PostgreSQL",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y postgresql postgresql-client && sudo service postgresql start && sudo -u postgres psql -c \"ALTER USER postgres WITH PASSWORD 'postgres';\" && sudo -u postgres psql -c \"CREATE DATABASE loja_web;\" && PGPASSWORD=postgres psql -h localhost -U postgres -d loja_web -f database.sql",
+  "postStartCommand": "sudo service postgresql start"
+}
