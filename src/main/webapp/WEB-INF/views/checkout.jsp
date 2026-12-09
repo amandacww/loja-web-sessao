@@ -32,7 +32,7 @@
                 </tr>
             </thead>
             <tbody>
-                <c:forEach var="item" items="${itensCarrinho}">
+                <c:forEach var="item" items="${itens}">
                     <tr>
                         <td>${item.produto.nome}</td>
                         <td>${item.quantidade}</td>
@@ -43,7 +43,7 @@
         </table>
 
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1rem;">
-            <div class="cart-total">Total a Pagar: <fmt:formatNumber value="${totalCarrinho}" type="currency"/></div>
+            <div class="cart-total">Total a Pagar: <fmt:formatNumber value="${valorTotal}" type="currency"/></div>
             <div style="display: flex; gap: 0.75rem;">
                 <a href="${pageContext.request.contextPath}/carrinho" class="btn btn-outline">Voltar ao Carrinho</a>
                 <form action="${pageContext.request.contextPath}/checkout" method="post">

@@ -44,7 +44,7 @@
             <div style="margin-top: 1.5rem; font-size: 0.84rem; color: var(--text-muted); background: var(--bg-page); padding: 0.85rem; border-radius: 6px; border: 1px solid var(--border);">
                 <strong style="color: var(--ifto-green-dark);">Credenciais de teste:</strong><br>
                 aluno@ifto.edu.br / 123456<br>
-                maria@ifto.edu.br / 123456
+                amanda@ifto.edu.br / 123456
             </div>
         </div>
     </section>

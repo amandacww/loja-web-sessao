@@ -26,7 +26,7 @@
     </div>
 
     <c:choose>
-        <c:when test="${empty itensCarrinho}">
+        <c:when test="${empty itens}">
             <div class="card" style="text-align: center; padding: 3rem 1.5rem;">
                 <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Seu carrinho está vazio no momento.</p>
                 <a href="${pageContext.request.contextPath}/produtos" class="btn">Explorar Catálogo</a>
@@ -44,7 +44,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <c:forEach var="item" items="${itensCarrinho}">
+                    <c:forEach var="item" items="${itens}">
                         <tr>
                             <td><strong>${item.produto.nome}</strong></td>
                             <td><fmt:formatNumber value="${item.produto.preco}" type="currency"/></td>
@@ -64,7 +64,7 @@
 
             <div class="cart-footer">
                 <div class="cart-total">
-                    Total: <fmt:formatNumber value="${totalCarrinho}" type="currency"/>
+                    Total: <fmt:formatNumber value="${valorTotal}" type="currency"/>
                 </div>
                 <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
                     <a href="${pageContext.request.contextPath}/produtos" class="btn btn-outline">Continuar Comprando</a>

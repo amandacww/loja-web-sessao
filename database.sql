@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS pedido_item (
 
 INSERT INTO usuario (nome, email, senha, ativo) VALUES
 ('Aluno IFTO', 'aluno@ifto.edu.br', '123456', TRUE),
-('Maria Silva', 'maria@ifto.edu.br', '123456', TRUE),
+('Amanda', 'amanda@ifto.edu.br', '123456', TRUE),
 ('Usuário Inativo', 'inativo@ifto.edu.br', '123456', FALSE)
 ON CONFLICT (email) DO NOTHING;
 
