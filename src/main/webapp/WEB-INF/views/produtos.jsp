@@ -6,40 +6,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produtos - Loja Web</title>
+    <title>Catálogo de Produtos - Loja Web</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css">
 </head>
 <body>
-<header>
-    <div class="container">
-        <h1>🛍️ Loja Web</h1>
-        <nav>
-            <a href="${pageContext.request.contextPath}/index.jsp">Início</a>
-            <a href="${pageContext.request.contextPath}/produtos">Produtos</a>
-            <a href="${pageContext.request.contextPath}/carrinho">Carrinho</a>
-            <a href="${pageContext.request.contextPath}/logout">Sair (${sessionScope.usuarioLogado.nome})</a>
-        </nav>
-    </div>
-</header>
+<%@ include file="/WEB-INF/views/_header.jspf" %>
 
 <main class="container">
-    <h2>Catálogo de Produtos</h2>
-    <p style="margin-bottom: 1.5rem; color: #475569;">Olá, <strong>${sessionScope.usuarioLogado.nome}</strong>! Escolha os itens para adicionar ao seu carrinho.</p>
+    <div class="page-header">
+        <div>
+            <h2>Catálogo de Produtos</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">Olá, <strong>${sessionScope.usuarioLogado.nome}</strong>! Selecione os itens para adicionar ao carrinho.</p>
+        </div>
+        <a href="${pageContext.request.contextPath}/carrinho" class="btn btn-outline">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span>Ver Carrinho</span>
+        </a>
+    </div>
 
-    <div class="grid">
-        <c:forEach var="produto" items="${produtos}">
-            <article class="card">
-                <div class="icone">${produto.icone}</div>
-                <h3>${produto.nome}</h3>
-                <p>${produto.descricao}</p>
-                <p class="preco">
-                    <fmt:setLocale value="pt_BR"/>
-                    <fmt:formatNumber value="${produto.preco}" type="currency"/>
-                </p>
-                <form action="${pageContext.request.contextPath}/carrinho/itens" method="post">
-                    <input type="hidden" name="id" value="${produto.id}">
-                    <button type="submit" class="btn">Adicionar ao Carrinho</button>
-                </form>
+    <div class="products-grid">
+        <c:forEach var="p" items="${produtos}">
+            <article class="product-card">
+                <div>
+                    <span class="product-tag">Disponível em estoque</span>
+                    <h3>${p.nome}</h3>
+                    <p>${p.descricao}</p>
+                </div>
+                <div>
+                    <div class="product-price">
+                        <fmt:setLocale value="pt_BR"/>
+                        <fmt:formatNumber value="${p.preco}" type="currency"/>
+                    </div>
+                    <form action="${pageContext.request.contextPath}/carrinho" method="post">
+                        <input type="hidden" name="acao" value="adicionar">
+                        <input type="hidden" name="produtoId" value="${p.id}">
+                        <button type="submit" class="btn" style="width: 100%;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            <span>Adicionar ao Carrinho</span>
+                        </button>
+                    </form>
+                </div>
             </article>
         </c:forEach>
     </div>
