@@ -1,4 +1,4 @@
-# 🛍️ Loja Web — Controle de Sessão, Filtros, Listeners e Persistência em PostgreSQL
+# 🛍️ Loja Web - Web1 - Controle de Sessão, Filtros, Listeners e Persistência em PostgreSQL
 
 Aplicação Java Web desenvolvida para a disciplina de Desenvolvimento Web (IFTO), evoluindo o catálogo e carrinho em memória (`HttpSession`) para uma arquitetura completa com autenticação, controle de acesso por `Filter`, monitoramento por `Listener` e persistência transacional em **PostgreSQL** via **JDBC**.
 
